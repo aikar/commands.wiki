@@ -28,4 +28,4 @@ dependencies {
 
 build.dependsOn shadowJar
 ```
-Replace <ACF_VERSION> with the latest version found on the [TaskChain home page](../)
+Replace <ACF_VERSION> with the latest version found on the [ACF Repo](../)
