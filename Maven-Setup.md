@@ -50,4 +50,4 @@ You will also need to shade the library into your plugin jar.
 </project>
 
 ```
-Replace ACF VERSION with the latest version found on the [ACF Repo](../../)
+Replace ACF VERSION with the latest version found on the [ACF Repo](../)
