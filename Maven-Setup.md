@@ -57,4 +57,5 @@ You will also need to shade the library into your plugin jar.
 
 ```
 Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
+
 Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
