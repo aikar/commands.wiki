@@ -12,6 +12,7 @@ buildscript {
     }
 }
 apply plugin: "com.github.johnrengelman.shadow"
+apply plugin: 'java'
 
 repositories {
     maven {
@@ -20,6 +21,11 @@ repositories {
     maven {
         url = "https://hub.spigotmc.org/nexus/content/groups/public/"
     }
+}
+compileJava {
+    options.compilerArgs += ["-parameters"]
+    options.fork = true
+    options.forkOptions.executable = 'javac'
 }
 
 dependencies {
@@ -35,3 +41,5 @@ build.dependsOn shadowJar
 Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
 
 Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
+
+Enabling -parameters on the compiler lets TaskChain automatically generate Syntax messages for you using the parameter names. If you do not set this, syntax messages will use confusing names.
