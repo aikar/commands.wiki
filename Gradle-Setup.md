@@ -23,9 +23,15 @@ repositories {
 }
 
 dependencies {
-    compile "co.aikar:commands:<ACF_VERSION>"
+    compile "co.aikar.commands:acf:[ACF VERSION]"
+}
+
+shadowJar {
+   relocate 'co.aikar.commands', '[YOUR PLUGIN PACKAGE].acf'
 }
 
 build.dependsOn shadowJar
 ```
-Replace <ACF_VERSION> with the latest version found on the [ACF Repo](../)
+Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
+
+Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
