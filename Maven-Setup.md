@@ -11,7 +11,7 @@ You will also need to shade the library into your plugin jar.
     <repositories>
         <repository>
             <id>aikar</id>
-            <url>http://ci.emc.gs/nexus/content/groups/aikar/</url>
+            <url>https://ci.emc.gs/nexus/content/groups/aikar/</url>
         </repository>
         <repository>
             <id>spigot</id>
@@ -21,9 +21,9 @@ You will also need to shade the library into your plugin jar.
 
     <dependencies>
         <dependency>
-            <groupId>co.aikar</groupId>
-            <artifactId>commands</artifactId>
-            <version>ACF VERSION</version>
+            <groupId>co.aikar.commands</groupId>
+            <artifactId>acf</artifactId>
+            <version>[ACF VERSION]</version>
         </dependency>
     </dependencies>
 
@@ -35,6 +35,12 @@ You will also need to shade the library into your plugin jar.
                 <version>2.4.1</version>
                 <configuration>
                     <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
+<relocations>
+                    <relocation>
+                        <pattern>co.aikar.commands</pattern>
+                        <shadedPattern>[YOUR PLUGIN PACKAGE].acf</shadedPattern>
+                    </relocation>
+                </relocations>
                 </configuration>
                 <executions>
                     <execution>
@@ -50,4 +56,5 @@ You will also need to shade the library into your plugin jar.
 </project>
 
 ```
-Replace ACF VERSION with the latest version found on the [ACF Repo](../)
+Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
+Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
