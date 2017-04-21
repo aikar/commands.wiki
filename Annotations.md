@@ -8,7 +8,7 @@ This document will describe the available annotations and where and how they can
 
 ## CommandCompletion
   - Defined on Subcommands. Defines the possible command completions for each argument.  
-    If you have 3 arguments to your command, and you supply `Foo|foo1 bar|bar2 baz|baz3`
+    If you have 3 arguments to your command, and you supply `Foo|foo1 bar|bar2 baz|baz3`  
     Then when you press tab on the first arg, you will receive Foo and foo1 as completion options, on arg 2 you will receive bar and bar2, etc...
 
 ## CommandPermission
