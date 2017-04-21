@@ -71,3 +71,5 @@ You will also need to shade the library into your plugin jar.
 Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
 
 Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
+
+Enabling -parameters on the compiler lets TaskChain automatically generate Syntax messages for you using the parameter names. If you do not set this, syntax messages will use confusing names.
