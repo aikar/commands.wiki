@@ -15,17 +15,16 @@ apply plugin: "com.github.johnrengelman.shadow"
 apply plugin: 'java'
 
 repositories {
-    maven {
-        url = "http://ci.emc.gs/nexus/content/groups/aikar/"
-    }
-    maven {
-        url = "https://hub.spigotmc.org/nexus/content/groups/public/"
-    }
+    maven { url = "http://ci.emc.gs/nexus/content/groups/aikar/" }
+    maven { url = "https://hub.spigotmc.org/nexus/content/groups/public/" }
 }
+
 compileJava {
     options.compilerArgs += ["-parameters"]
     options.fork = true
     options.forkOptions.executable = 'javac'
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
 }
 
 dependencies {
