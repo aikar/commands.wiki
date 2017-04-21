@@ -2,6 +2,9 @@
 First you will need to add the repositories (you should already have Spigot) and the dependency to your build.gradle.
 You will also need to shadow the library into your plugin jar.
 ```gradle
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
 buildscript {
     repositories {
         jcenter()
@@ -11,6 +14,7 @@ buildscript {
         classpath "com.github.jengelman.gradle.plugins:shadow:1.2.4"
     }
 }
+
 apply plugin: "com.github.johnrengelman.shadow"
 apply plugin: 'java'
 
@@ -23,8 +27,6 @@ compileJava {
     options.compilerArgs += ["-parameters"]
     options.fork = true
     options.forkOptions.executable = 'javac'
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
 }
 
 dependencies {
