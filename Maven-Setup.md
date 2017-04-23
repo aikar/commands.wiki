@@ -21,8 +21,8 @@ You will also need to shade the library into your plugin jar.
 
     <dependencies>
         <dependency>
-            <groupId>co.aikar.commands</groupId>
-            <artifactId>acf</artifactId>
+            <groupId>co.aikar</groupId>
+            <artifactId>acf-core</artifactId>
             <version>[ACF VERSION]</version>
         </dependency>
     </dependencies>
