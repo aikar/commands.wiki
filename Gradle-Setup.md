@@ -31,7 +31,7 @@ compileJava {
 }
 
 dependencies {
-    compile "co.aikar.commands:acf:[ACF VERSION]"
+    compile "co.aikar:acf-core:[ACF VERSION]"
 }
 
 shadowJar {
