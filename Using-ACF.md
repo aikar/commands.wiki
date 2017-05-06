@@ -1,4 +1,4 @@
-# Using ACF - Aikar Command Framework
+# Using ACF - Annotation Command Framework
 
 ## Build Tool Setup
 See [Maven](Maven-Setup), [Gradle](Gradle-Setup), or you can find artifacts here:
