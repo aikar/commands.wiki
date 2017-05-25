@@ -9,7 +9,8 @@ Create any command like so:
 @Default
 public void onDefault(CommandSender/Player player) { 
     // Command
-}```
+}
+```
 
 ## How do I put each of my subcommands in their own file
 Per [Command Organization](Command-Organization), it is recommended to simply keep your related subcommands in the same file, and only move distinctive groupings to another file.
@@ -17,7 +18,8 @@ If you still wish to, see the Command Organization page for details.
 
 ## How do I change the syntax message of the command
 You may add the ```java
-@Syntax("Anything here")``` to the subcommand.
+@Syntax("Anything here")
+``` to the subcommand.
 
 However, if you simply want to change the name of the parameter, the automatic syntax generation will use the parameter name as-is, so you could(should) just rename the parameter.
 
