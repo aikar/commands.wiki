@@ -17,9 +17,11 @@ Per [Command Organization](Command-Organization), it is recommended to simply ke
 If you still wish to, see the Command Organization page for details.
 
 ## How do I change the syntax message of the command
-You may add the ```java
+You may add the 
+```java
 @Syntax("Anything here")
-``` to the subcommand.
+```
+to the subcommand.
 
 However, if you simply want to change the name of the parameter, the automatic syntax generation will use the parameter name as-is, so you could(should) just rename the parameter.
 
