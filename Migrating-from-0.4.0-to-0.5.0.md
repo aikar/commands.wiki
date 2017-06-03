@@ -27,7 +27,7 @@ First change your Manager type to be exactly what it
 
 Then instead of `ACF.create(plugin)` do `commandManager = new BukkitCommandManager(plugin);`
 
-## Add `, BukkitCommandExecutionContext` to based method based resolvers
+## Add `, BukkitCommandExecutionContext` to method based resolvers
 If you have a method like 
 
 ```java
