@@ -44,6 +44,23 @@ public ContextResolver<MyType, BukkitCommandExecutionContext> getResolver() {
 } 
 ```
 
+## Add `<CommandSender, BukkitCommandExecutionContext` to method based completion handlers
+If you have a method like 
+
+```java
+public CommandCompletions.CommandCompletionHandler getCompletionHandler() {
+   return (sender, config, input, c) -> { };
+} 
+```
+
+Then you need to adjust the return signature to
+
+```java
+public CommandCompletions.CommandCompletionHandler<CommandSender, BukkitCommandCompletionContext> getCompletionHandler() {
+   return (sender, config, input, c) -> { };
+} 
+```
+
 ## Usage of @Override preCommand
 
 Drop commandLabel (use .getExecCommandLabel()), add `@PreCommand` and remove `@Override` like so:
