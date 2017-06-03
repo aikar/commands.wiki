@@ -21,6 +21,12 @@ Example POM:
     </dependencies>
 ```
 
+## Update Manager creation
+First change your Manager type to be exactly what it
+`CommandManager` -> `BukkitCommandManager` or `PaperCommandManager`
+
+Then instead of `ACF.create(plugin)` do `commandManager = new BukkitCommandManager(plugin);`
+
 ## Add `, BukkitCommandExecutionContext` to based method based resolvers
 If you have a method like 
 
@@ -59,3 +65,11 @@ Same as above, but use @UnknownHandler
 public void help(CommandSender sender, String[] args) {
 }
 ```
+
+## Update local references to CommandContexts
+If you copied CommandContexts to a local like so:
+```java
+CommandContexts commandContexts = EmpirePlugin.commandManager.getCommandContexts();
+```
+
+You will need to regenerate the reference or update it like so:
