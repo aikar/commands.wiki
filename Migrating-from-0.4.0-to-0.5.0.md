@@ -91,3 +91,23 @@ CommandContexts commandContexts = EmpirePlugin.commandManager.getCommandContexts
 ```
 
 You will need to regenerate the reference or update it like so:
+```java
+CommandContexts<BukkitCommandExecutionContext> commandContexts = EmpirePlugin.commandManager.getCommandContexts();
+```
+
+## Update local references to CommandCompletions
+
+If you cupied CommandCompletions to a local like so:
+
+```java
+CommandCompletions commandCompletions = EmpirePlugin.commandManager.getCommandCompletions();
+```
+
+You will need to update it like so:
+```java
+CommandCompletions<CommandSender, BukkitCommandCompletionContext> commandCompletions = EmpirePlugin.commandManager.getCommandCompletions();
+```
+
+
+
+
