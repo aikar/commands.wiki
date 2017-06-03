@@ -50,3 +50,12 @@ public boolean anything(CommandSender sender, String commandLabel, String[] args
 ```
 
 Same as before, return true to abort.
+
+## Usage of @Override help
+Same as above, but use @UnknownHandler
+
+```java
+@UnknownHandler
+public void help(CommandSender sender, String[] args) {
+}
+```
