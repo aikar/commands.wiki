@@ -2,6 +2,7 @@
 0.5.0 introduced a module style project, where bukkit specific stuff is now in its own artifact.
 
 You must change acf-core to acf-bukkit OR acf-paper (if you will require paper for your plugin) in your pom.xml or build.gradle file.
+Also ensure `<scope>compile</scope>` is set
 
 Example POM:
 ```xml
