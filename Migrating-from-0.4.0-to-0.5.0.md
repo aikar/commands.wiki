@@ -40,11 +40,11 @@ public ContextResolver<MyType, BukkitCommandExecutionContext> getResolver() {
 
 ## Usage of @Override preCommand
 
-Add `@PreCommand` and remove `@Override` like so:
+Drop commandLabel (use .getExecCommandLabel()), add `@PreCommand` and remove `@Override` like so:
 
 ```java
 @PreCommand 
-public boolean anything(CommandSender sender, String commandLabel, String[] args) {
+public boolean anything(CommandSender sender, String[] args) {
 
 }
 ```
