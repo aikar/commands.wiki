@@ -1,3 +1,7 @@
+## Note - Still WIP
+0.5.0 is still WIP and more migration needs are still being added, and things said on this page may change
+
+
 ## Change pom/gradle file for new module name
 0.5.0 introduced a module style project, where bukkit specific stuff is now in its own artifact.
 
@@ -26,7 +30,7 @@ Example POM:
 First change your Manager type to be exactly what it
 `CommandManager` -> `BukkitCommandManager` or `PaperCommandManager`
 
-Then instead of `ACF.create(plugin)` do `commandManager = new BukkitCommandManager(plugin);`
+Then instead of `ACF.createManager(plugin)` do `commandManager = new BukkitCommandManager(plugin);`
 
 ## Add `, BukkitCommandExecutionContext` to method based context resolvers
 If you have a method like 
@@ -107,7 +111,8 @@ You will need to update it like so:
 ```java
 CommandCompletions<CommandSender, BukkitCommandCompletionContext> commandCompletions = EmpirePlugin.commandManager.getCommandCompletions();
 ```
-
+## Removal of BaseSubcommand
+Simply change all use of inner classes `extends BaseSubcommand` to `BaseCommand` (same as parent)
 
 
 
