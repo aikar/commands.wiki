@@ -1,5 +1,4 @@
 ## Note - Still WIP
-0.5.0 is still WIP and more migration needs are still being added, and things said on this page may change
 
 
 ## Change pom/gradle file for new module name
