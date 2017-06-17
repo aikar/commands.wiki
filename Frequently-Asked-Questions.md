@@ -55,7 +55,7 @@ Register a SenderAwareContextResolver. If you also want to use that class as a p
 Example:
 ```java
 // command
-public void tacoCommand(User user, @Flags("other") User recipent)
+public void tacoCommand(User sender, @Flags("other") User recipent)
 // register the context
 commandManager.getCommandContexts().registerSenderAwareContext(User.class, c -> {
   if ("false".equalsIgnoreCase(c.getFlagValue("other", "false"))) {
