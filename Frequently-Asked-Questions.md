@@ -51,4 +51,17 @@ You missed the step about adding -parameters to the compiler. See the [Maven](Ma
 This is on the near term roadmap as part of a larger project to make the command system support I18N in a really professional way.
 
 ## How do I use my custom sender class?
-Register a SenderAwareContextResolver. If you also want to use that class as a parameter for commands, use a `@Flag` to differentiate between senders and params.
+Register a SenderAwareContextResolver. If you also want to use that class as a parameter for commands, use a `@Flag` to differentiate between senders and params.  
+Example:
+```
+// command
+public void tacoCommand(User user, @Flags("other") User recipent)
+// register the context
+commandManager.getCommandContexts().registerSenderAwareContext(User.class, c -> {
+  if ("false".equalsIgnoreCase(c.getFlagValue("other", "false"))) {
+    return userHandler.getUser(c.getSender().getName()).orElseThrow(() -> new UserException("Unknown user " + c.getSender().getName()));
+  } else {
+    return userHandler.getUser(c.getFirstArg()).orElseThrow(() -> new UserException("Unknown user " + c.getFirstArg()));
+  }
+});
+```
