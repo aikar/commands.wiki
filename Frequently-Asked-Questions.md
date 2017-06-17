@@ -12,6 +12,25 @@ public void onDefault(CommandSender/Player player) {
 }
 ```
 
+## How do I handle commands with arguments that do not match a subcommand
+Just like the above for `@Default`, You may annotate the method `@UnknownHandler` and it will receive all unknown commands.
+You may even combine `@Default` to make a single method handle unknown, no args, and even `@Subcommand("help")` to have a catch all help response like so:
+```java
+    @Subcommand("help")
+    @UnknownHandler @Default
+    public void doHelp(CommandSender sender, String[] args) {
+        EmpireDocs.showAntiGrief(sender);
+    }
+```
+You may even leave off the String[] args if you do not need it
+```java
+    @Subcommand("help")
+    @UnknownHandler @Default
+    public void doHelp(CommandSender sender) {
+        EmpireDocs.showAntiGrief(sender);
+    }
+```
+
 ## How do I put each of my subcommands in their own file
 Per [Command Organization](Command-Organization), it is recommended to simply keep your related subcommands in the same file, and only move distinctive groupings to another file.
 If you still wish to, see the Command Organization page for details.
