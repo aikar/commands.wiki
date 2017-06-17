@@ -49,3 +49,6 @@ You missed the step about adding -parameters to the compiler. See the [Maven](Ma
 
 ## How can I change the messages such as Permission Messages?
 This is on the near term roadmap as part of a larger project to make the command system support I18N in a really professional way.
+
+## How do I use my custom sender class?
+Register a SenderAwareContextResolver. If you also want to use that class as a parameter for commands, use a `@Flag` to differentiate between senders and params.
