@@ -3,7 +3,7 @@
 ## Build Tool Setup
 See [Maven](Maven-Setup), [Gradle](Gradle-Setup), or you can find artifacts here:
 
-https://repo.aikar.co/content/groups/aikar/co/aikar/commands/
+Or manual: https://repo.aikar.co/nexus/content/groups/aikar/co/aikar/
 
 ## Getting a Command Manager
 ```java
