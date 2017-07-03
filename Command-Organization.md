@@ -17,7 +17,7 @@ You may specify `@Subcommand("foo|f")` on the inner class itself like so:
 @CommandAlias("root|r")
 public class OuterClass extends BaseCommand {
   @Subcommand("foo|f")
-  public class InnerFooClass extends BaseSubCommand {
+  public class InnerFooClass extends BaseCommand {
     @Subcommand("bar")
     public void onRootFooBar(CommandSender sender) {}
   }
