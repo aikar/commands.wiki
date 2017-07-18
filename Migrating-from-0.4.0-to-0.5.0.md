@@ -1,6 +1,3 @@
-## Note - Still WIP
-
-
 ## Change pom/gradle file for new module name
 0.5.0 introduced a module style project, where bukkit specific stuff is now in its own artifact.
 
