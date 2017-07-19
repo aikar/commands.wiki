@@ -35,6 +35,6 @@ manager.registerCommand(new MyCommand(myPlugin));
 
 See [Wiki Home](./) for links to the other guides, but here is some important ones:
 
-* [Command Contexts](Contexts)
-* [Command Completions](Completions)
+* [Command Contexts](Command-Contexts)
+* [Command Completions](Command-Completions)
 * [Locales / I18N](Locales)
