@@ -6,6 +6,8 @@ See [Maven](Maven-Setup), [Gradle](Gradle-Setup), or you can find artifacts here
 Or manual: https://repo.aikar.co/nexus/content/groups/aikar/co/aikar/
 
 ## Getting a Command Manager
+This part is platform specific. Use the command manager that represents your platform.
+
 ```java
 BukkitCommandManager manager = new BukkitCommandManager(yourBukkitPlugin);
 ```
