@@ -24,16 +24,6 @@ If you need your plugin instance, pass it to your commands constructor like so
 manager.registerCommand(new MyCommand(myPlugin));
 ```
 
-## Registering Command Completion Handlers
-Special [Completion Handlers](Completion-Handlers) are prefixed @ like @foo
-
-To register your own custom ones, one would do
-```java
-manager.getCommandCompletions().registerCompletion("foo", c -> {
-   return ImmutableList.of("some", "custom", "completion");
-});
-```
-
 ## Registering Command Context Handlers
 [Command Context](Command-Contexts) Handlers are able to resolve input to custom Java objects.
 
