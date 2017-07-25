@@ -1,7 +1,7 @@
 # Internationalization (I18N) / Locales API
 I18N is the concept of making your app translatable. In ACF, we automatically load English language tables (and potentially more), and provide the tools to let you change the messaging.
 
-## Autoloading .property files for your plugin
+## Autoloading .properties files for your plugin
 This method should work as long as you do not need to let your end-users adjust the messaging (if you do, see below for File System based)
 
 For Bukkit, Bungee and Sponge, if you create a file named `acf-YourPlugin_<language>.properties` in your resources folder, ACF will automatically load this file.
