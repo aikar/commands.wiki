@@ -47,12 +47,12 @@ You will also need to shade the library into your plugin jar.
                 <version>2.4.1</version>
                 <configuration>
                     <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
-<relocations>
-                    <relocation>
-                        <pattern>co.aikar.commands</pattern>
-                        <shadedPattern>[YOUR PLUGIN PACKAGE].acf</shadedPattern>
-                    </relocation>
-                </relocations>
+                    <relocations>
+                        <relocation>
+                            <pattern>co.aikar.commands</pattern>
+                            <shadedPattern>[YOUR PLUGIN PACKAGE].acf</shadedPattern>
+                        </relocation>
+                    </relocations>
                 </configuration>
                 <executions>
                     <execution>
