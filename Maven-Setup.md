@@ -75,7 +75,7 @@ Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is reloc
 Enabling -parameters on the compiler lets ACF automatically generate Syntax messages for you using the parameter names. If you do not set this, syntax messages will use confusing names.
 
 For Kotlin projects you will also need to include this to pass -parameters onto the Kotlin compiler:
-```
+```xml
 <configuration>
     <jvmTarget>1.8</jvmTarget>
     <javaParameters>true</javaParameters>
