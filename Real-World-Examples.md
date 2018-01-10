@@ -345,8 +345,128 @@ public class GroupCommand extends EmpireBaseCommand {
     }
 }
 ```
+
 ```java
 
+public class Empires {
+    private static void registerCommandCompletions() {
+        CommandCompletions<BukkitCommandCompletionContext> commandCompletions = EmpirePlugin.commandManager.getCommandCompletions();
+        commandCompletions.registerAsyncCompletion("invitedempires", c -> {
+            CommandSender sender = c.getSender();
+            if (sender instanceof Player) {
+                Player player = (Player) sender;
+                EmpireUser user = player.getUser();
+                return getInvitesTags(user, false);
+            }
+            return null;
+        });
+        commandCompletions.registerAsyncCompletion("empires", c -> {
+            CommandSender sender = c.getSender();
+            if (sender instanceof Player) {
+                Player player = (Player) sender;
+                EmpireUser user = player.getUser();
+
+                return user
+                    .extended()
+                    .getEmpires()
+                    .stream()
+                    .map(Empire::getTag)
+                    .collect(Collectors.toList());
+            }
+            return null;
+        });
+
+        commandCompletions.registerCompletion("empiremembers", c -> {
+            CommandSender sender = c.getSender();
+            if (sender instanceof Player) {
+                Empire contextValue = c.getContextValue(Empire.class);
+                if (contextValue != null) {
+                    return contextValue.getMembers().values().stream().map(EmpireMember::getName).collect(Collectors.toList());
+                }
+            }
+            return null;
+        });
+
+        commandCompletions.registerCompletion("empireroles", c -> {
+            CommandSender sender = c.getSender();
+            if (sender instanceof Player) {
+                Empire contextValue = c.getContextValue(Empire.class);
+                if (contextValue != null) {
+                    return contextValue.getRoles().values().stream().map(EmpireRole::getName).collect(Collectors.toList());
+                }
+            }
+            return null;
+        });
+        commandCompletions.registerAsyncCompletion("empireroleperms", c -> Util.enumNames(EmpireRolePerm.values()));
+    }
+
+    private static void registerCommandContexts() {
+        CommandContexts<BukkitCommandExecutionContext> commandContexts = EmpirePlugin.commandManager.getCommandContexts();
+        commandContexts.registerContext(Empire.class, c -> {
+            String tag = c.popFirstArg();
+            CommandSender sender = c.getSender();
+
+            Empire empire = Empires.getByNameOrTag(tag);
+            if (empire == null) {
+                throw new InvalidCommandArgument("Could not find an empire with that name or tag.");
+            }
+            if (sender instanceof Player) {
+                Player player = (Player) sender;
+                EmpireUser user = player.getUser();
+                if (!c.hasFlag("any") && !empire.hasMember(user)) {
+                    throw new InvalidCommandArgument("You are not a member of that Empire");
+                }
+                String perm = c.getFlagValue("perm", (String) null);
+                if (perm != null) {
+                    EmpireRolePerm rolePerm = Util.getEnumFromName(EmpireRolePerm.values(), perm);
+                    if (rolePerm == null) {
+                        Log.exception("Command requires an invalid Empire permission name: " + perm);
+                        throw new InvalidCommandArgument("Alert Dev Team that this command requires an invalid permission.");
+                    }
+                    if (!empire.doesPlayerHavePerm(player, rolePerm)) {
+                        throw new InvalidCommandArgument("You do not have permission to execute this command for this Empire. You need the " + perm + " permission.");
+                    }
+                }
+            }
+            return empire;
+        });
+
+        commandContexts.registerContext(EmpireMember.class, c -> {
+            String who = c.popFirstArg();
+            Empire empire = (Empire) c.getResolvedArg(Empire.class);
+            if (empire == null) {
+                Log.severe("Could not get Empire from resolved context for " + who);
+                throw new InvalidCommandArgument("Unexpected error happened resolving Empire, staff have been notified.", false);
+            }
+            EmpireUser user = EmpireUser.getUser(who);
+            if (user == null) {
+                throw new InvalidCommandArgument("Could not find a user by the name " + who);
+            }
+            EmpireMember member = empire.getMember(user);
+            if (member == null) {
+                throw new InvalidCommandArgument("That player is not a member of this Empire.");
+            }
+
+            return member;
+        });
+
+        commandContexts.registerContext(EmpireRole.class, c -> {
+            String roleName = c.popFirstArg();
+            Empire empire = (Empire) c.getResolvedArg(Empire.class);
+            if (empire == null) {
+                Log.severe("Could not get Empire from resolved context for " + roleName);
+                throw new InvalidCommandArgument("Unexpected error happened resolving Empire, staff have been notified.", false);
+            }
+
+            for (EmpireRole role : empire.getRoles().values()) {
+                if (role.getName().equalsIgnoreCase(roleName)) {
+                    return role;
+                }
+            }
+            throw new InvalidCommandArgument(EmpireLang.CAN_NOT_FIND_ROLE, false);
+        });
+    }
+}
 @CommandAlias("%empirecommand")
 @Subcommand("roles|role|r")
 public class EmpireRoleManagementCommand extends EmpireBaseCommand {
