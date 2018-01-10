@@ -2,8 +2,8 @@
 For a complete example Bukkit Plugin that demonstrates most ACF Features, see [ACFExample](https://github.com/aikar/commands/tree/master/example/src/main/java/co/aikar/acfexample)
 
 But a rough overview of the style/syntax in a realistic use case (this is EMC code):
+### ResidenceBaseCommand
 ```java
-
 public class ResidenceBaseCommand extends EmpireBaseCommand {
     public boolean resadmin = false;
 
@@ -44,8 +44,9 @@ public class ResidenceBaseCommand extends EmpireBaseCommand {
         Util.sendMsg(sender, cmdstr);
     }
 }
-
-
+```
+### ResidenceCommand
+```
 @CommandAlias("res|residence|resadmin")
 public class ResidenceCommand extends ResidenceBaseCommand {
 
@@ -129,6 +130,7 @@ public class ResidenceCommand extends ResidenceBaseCommand {
     }
 
 ```
+### ResidencePermissionCommand
 ```java
 @CommandAlias("res|residence|resadmin")
 public class ResidencePermissionCommand extends ResidenceBaseCommand {
@@ -182,6 +184,7 @@ public class ResidencePermissionCommand extends ResidenceBaseCommand {
     }
 }
 ```
+### ResidenceAdminCommand
 ```java
 
 @CommandAlias("res|residence|resadmin")
@@ -232,7 +235,7 @@ public class ResidenceAdminCommand extends ResidenceBaseCommand {
     }
 }
 ```
-
+### GroupCommand
 ```java
 
 @CommandAlias("group|gr")
@@ -346,6 +349,7 @@ public class GroupCommand extends EmpireBaseCommand {
 }
 ```
 
+### Empires (Completions/Context)
 ```java
 
 public class Empires {
@@ -467,6 +471,9 @@ public class Empires {
         });
     }
 }
+```
+### EmpireRoleManagementCommand
+```java
 @CommandAlias("%empirecommand")
 @Subcommand("roles|role|r")
 public class EmpireRoleManagementCommand extends EmpireBaseCommand {
