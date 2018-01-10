@@ -46,7 +46,7 @@ public class ResidenceBaseCommand extends EmpireBaseCommand {
 }
 ```
 ### ResidenceCommand
-```
+```java
 @CommandAlias("res|residence|resadmin")
 public class ResidenceCommand extends ResidenceBaseCommand {
 
