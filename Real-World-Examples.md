@@ -353,6 +353,15 @@ public class GroupCommand extends EmpireBaseCommand {
 ```java
 
 public class Empires {
+
+    public static void initialize() {
+        registerCommandContexts();
+        registerCommandCompletions();
+        EmpirePlugin.commandManager.getCommandReplacements().addReplacement("empirecommand", "empire|empires|emp|guild|clan|e|towny");
+        new EmpireCommand();
+        new EmpireRoleManagementCommand();
+        new EmpireBankCommand();
+    }
     private static void registerCommandCompletions() {
         CommandCompletions<BukkitCommandCompletionContext> commandCompletions = EmpirePlugin.commandManager.getCommandCompletions();
         commandCompletions.registerAsyncCompletion("invitedempires", c -> {
