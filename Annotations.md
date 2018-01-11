@@ -52,4 +52,6 @@ This document will describe the available annotations and where and how they can
 
 ## HelpCommand
   - Shortcut for `@Default` if not set on something else already, `@UnknownHandler` if not set already on something, and `@Subcommand("help")`
+  - If you are using `@Default` or `@UnknownHandler` for other purposes, ensure your method with `@HelpCommand` is BELOW those methods to ensure the other methods are used instead.
   - Useful with the [Command Help System](Command-Help) by using `CommandHelp` context, to generate help document on any failed command.
+  
