@@ -8,7 +8,7 @@ However it was not possible for end users to add even more flags without definin
 Command Conditions resolves this problem
 
 # Purpose / Why to use them
-Command Conditions allow you to register independent validation/restrictions to be placed on the resolved value of a parameter.
+Command Conditions allow you to register independent validation/restrictions to be placed on the resolved value of a parameter, the command method itself, or an entire command class.
 
 Say for example you want to restrict that players are in creative mode when they run a command. You may now put `@Conditions("creative")` on your command
 to enforce creative restrictions.
