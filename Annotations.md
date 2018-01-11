@@ -24,6 +24,9 @@ This document will describe the available annotations and where and how they can
 ## Flags
   - Used to change the behavior of Context Resolvers. For example, putting `@Flags("itemheld")` on a player will return an error if the Player is not holding an item. A way to define common restrictions
 
+## Conditions
+  - Used to apply restrictions on command execution. You can register your own [Command Conditions](Command-Conditions) then apply them with `@Conditions("id")`
+
 ## Single
   - By default, a String argument at the end of command signature is expected to consume "everything remaining", if you want it to ignore extra text and only consume a single word input, use this.
 
@@ -46,3 +49,7 @@ This document will describe the available annotations and where and how they can
   - Restricts input to a static list of Values, and errors if does not match
   - Can be dynamic by using Command Completion codes
   - If this is set on the last parameter that happens to be a string, the `@Single` rule is enforced, and it will not consume the rest of the input.
+
+## HelpCommand
+  - Shortcut for `@Default` if not set on something else already, `@UnknownHandler` if not set already on something, and `@Subcommand("help")`
+  - Useful with the [Command Help System](Command-Help) by using `CommandHelp` context, to generate help document on any failed command.
