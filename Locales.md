@@ -88,3 +88,37 @@ Please use a reference to the Locales class, adding a Locale if the locale is mi
 I am wanting to keep it to just root languages for now, and not country-specific dialects.
 
 You can load country specific versions using the API. We do not need it in core.
+
+## Using Per Issuer Locales
+Per Issuer Locales is a system for determining what is the preferred language. This will vary depending on Implementation
+This is currently only supported on the Bukkit/Paper platforms. PR's welcome to add support to other platforms.
+
+Call `manager.usePerIssuerLocale(true);` to enable.
+
+#### Bukkit/Paper - Drawbacks
+Minecraft does not send the Locale data as part of the join process, so this means PlayerJoinEvent, the place commonly used
+ to send on join messages, can not be used if your trying to use ACF's Locale API yourself to send translated messages.
+
+You may use the `onLocaleChange` API to help know when it's ready.
+```java
+manager.onLocaleChange((issuer, oldLocale, newLocale) -> {
+    if (oldLocale == null) {
+        // joined
+    }
+});
+```
+But note that this solution isn't perfect and may have issues.
+
+#### Bukkit/Paper - Suggested Workaround:
+Give your players the ability to set their desired language, and in PlayerJoinEvent before you send any messages,
+Then call `manager.setPlayerLocale(player, preferredLocale)`, and that language will be used for I18N.
+
+## Using I18N Keys in Annotations
+If the value passed to one of your annotations needs to also be translated, you may use the following syntax:
+
+`@Description("{@@my-plugin.cmd-help.mycommand}`
+
+The `{@@<key>}` portion will be replaced with whatever is in your Locales language tables.
+
+Using for `@Description` is a great example on how you could translate your help documentation, and then using 
+above mentioned `Per Issuer Locales`, your players will receive the help descriptions in their own language.
