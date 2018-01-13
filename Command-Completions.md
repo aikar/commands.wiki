@@ -19,9 +19,25 @@ manager.getCommandCompletions().registerCompletion("foo", c -> {
    return ImmutableList.of("some", "custom", "completion");
 });
 ```
+## Command Replacements / I18N
+All Command Replacements can be used in Command Completions using `%replacementid` syntax for replacements.
+See [Locales / I18N](Locales#using-i18n-keys-in-annotations) for documentation on using I18N keys.
 
+## Asynchronous Command Completions
+A completion handler can declare that it is safe to run asynchronous to the applications main thread, by using 
+`registerAsyncCompletion` instead of `registerCompletion`.
 
-# Default Completion Values 
+If the target platform supports Asynchronous Tab Completions, then these handlers will be executed asynchronously.
+
+The only platform at this time that supports Asynchronous Tab Completion is *Paper Minecraft Servers*, Version 1.12.2+ on builds 1280~ or higher.
+
+If the platform does not support Asynchronous completion, then the handler will be ran synchronous to the standard thread the platform expects it to run on (main).
+
+If a CommandContext accesses Completion data such as through `@Values("@completionid")`, then that handler will also be executed synchronously.
+
+If knowing you are currently synchronous vs asynchronous matters, you may use `CommandManager.getCurrentCommandOperationContext().isAsync();`
+
+### Default Completion Values 
 * `@nothing` - returns nothing
 * `@range` - takes a completion, pass range like so `@range:0-20` or `@range:20` (assumed 0 start)
 
