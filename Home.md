@@ -3,7 +3,7 @@ Welcome to the ACF wiki!
 Please check the following:
   - Getting Started Guide:
      - Build Tools: [Maven Setup](Maven-Setup), [Gradle Setup](Gradle-Setup)
-     - [Using ACF](Using-ACF) - The common stuff to getting started with ACF regardless of your platform (Bukkit/Bungee/Sponge all start here)
+     - [Using ACF](Using-ACF) - The common stuff to getting started with ACF regardless of your platform (Bukkit/Paper/Bungee/Sponge all start here)
   - Documentation (Recommended to read them all):
      - [Frequently Asked Questions](Frequently-Asked-Questions) - Misc catch all for common questions or details too small for their own page
      - [Annotations](Annotations) - All the standard Annotations provided by ACF
