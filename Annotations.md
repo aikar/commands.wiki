@@ -22,7 +22,7 @@ This document will describe the available annotations and where and how they can
   - Similar to `@Optional`, but instead of returning null, it fills in a default value, and passes that value to the context resolver.
 
 ## Flags
-  - Used to change the behavior of Context Resolvers. For example, putting `@Flags("itemheld")` on a player will return an error if the Player is not holding an item. A way to define common restrictions
+  - Used to change the behavior of Context Resolvers. With the introduction of `@Conditions`, @Flags should be reserved for manipulating how to resolve the object only, to change the behavior of the look up process. For restrictions after the object has been resolved, use `@Conditions`
 
 ## Conditions
   - Used to apply restrictions on command execution. You can register your own [Command Conditions](Command-Conditions) then apply them with `@Conditions("id")`
