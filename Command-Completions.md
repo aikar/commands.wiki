@@ -1,18 +1,19 @@
-# What are Completion Handlers
+# Command Completions
+## What are Completion Handlers
 When a user inputs a command into a system that supports tab completion (All of our supported platforms do), when you type a partial command, ACF can programmatically build suggestions into what the user is wanting to complete to.
 
 This may be sub commands, or input into your defined command such as online players, enum values, etc.
 
 When using your own custom context objects, you can define a matching completion handler to provide completion values.
 
-# Completion Configs
+## Completion Configs
 Special [Completion Handlers](Completion-Handlers) are prefixed @ like @foo, you may tack on additional config data by then using : followed by a comma separated list of key/value configs, like so:
 
 `@foo:foo=bar,baz=qux`
 
 The context handler can then do c.getConfig("foo") to get bar, and c.getConfig("baz") to get qux.
 
-# Registering Command Completion Handlers
+## Registering Command Completion Handlers
 To register your own custom ones, one would do
 ```java
 manager.getCommandCompletions().registerCompletion("foo", c -> {
@@ -37,11 +38,11 @@ If a CommandContext accesses Completion data such as through `@Values("@completi
 
 If knowing you are currently synchronous vs asynchronous matters, you may use `CommandManager.getCurrentCommandOperationContext().isAsync();`
 
-### Default Completion Values 
+## Default Completion Values 
 * `@nothing` - returns nothing
 * `@range` - takes a completion, pass range like so `@range:0-20` or `@range:20` (assumed 0 start)
 
-# Minecraft Specific Completion Values
+## Minecraft Specific Completion Values
 * `@mobs` - list of EntityType enum values *(Bukkit)*
 * `@chatcolors` - lists of all the chat colors supported by your platform  *(Bukkit, Bungee)*
 * `@worlds` - lists all world names *(Bukkit)*
