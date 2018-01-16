@@ -1,5 +1,5 @@
 ### Guides:
-  - Project Setup: [Maven Setup](Maven-Setup), [Gradle Setup](Gradle-Setup)
+  - Project: [Maven](Maven-Setup), [Gradle](Gradle-Setup)
   - [Getting Started](Using-ACF) 
   - [Real Examples](Real-World-Examples)
 ### Documentation:
