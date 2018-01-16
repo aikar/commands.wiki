@@ -1,9 +1,7 @@
 ### Guides:
-  - Project Setup Guides
-    - [Maven Setup](Maven-Setup)
-    - [Gradle Setup](Gradle-Setup)
-  - [Using ACF](Using-ACF) 
-  - [Examples](Real-World-Examples)
+  - Project Setup: [Maven Setup](Maven-Setup), [Gradle Setup](Gradle-Setup)
+  - [Getting Started](Using-ACF) 
+  - [Real Examples](Real-World-Examples)
 ### Documentation:
   - [Frequently Asked Questions](Frequently-Asked-Questions) 
   - [Annotations](Annotations)
