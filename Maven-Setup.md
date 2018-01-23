@@ -11,11 +11,11 @@ You will also need to shade the library into your plugin jar.
     <repositories>
         <repository>
             <id>aikar</id>
-            <url>https://repo.aikar.co/nexus/content/groups/aikar/</url>
+            <url>https://repo.aikar.co/content/groups/aikar/</url>
         </repository>
         <repository>
             <id>spigot</id>
-            <url>https://hub.spigotmc.org/nexus/content/groups/public/</url>
+            <url>https://hub.spigotmc.org/content/groups/public/</url>
         </repository>
     </repositories>
 
