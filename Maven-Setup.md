@@ -15,7 +15,7 @@ You will also need to shade the library into your plugin jar.
         </repository>
         <repository>
             <id>spigot</id>
-            <url>https://hub.spigotmc.org/content/groups/public/</url>
+            <url>https://hub.spigotmc.org/nexus/content/groups/public/</url>
         </repository>
     </repositories>
 
