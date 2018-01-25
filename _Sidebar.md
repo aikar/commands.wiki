@@ -11,5 +11,6 @@
   - [Command Conditions](Command-Conditions) 
   - [Command Help](Command-Help)
   - [Locales / I18N API](Locales) 
+  - [Dependency Injection](Dependency-Injection) 
   - [Unstable API's](Unstable-API)
 
