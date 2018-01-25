@@ -31,7 +31,7 @@ private UserHandler userHandler;
 ```
 ACF will then take care of making sure the correct value is injected into that field when you register the command class.  
 
-To use dependencies by key, all you need to do is to pass the key as value for that annotation:
+To use dependencies by key, all you need to do is to pass the key as the value for that annotation:
 ```java
 @Dependency("ConfigFolder")
 private File configFolder;
