@@ -7,6 +7,35 @@ This page aims to give a short introduction into this feature.
 
 > WIP!
 
+You define dependencies using your command manager. It exposes two methods, `registerDependency(Class<? extends T> clazz, T instance)` and `registerDependency(Class<? extends T> clazz, String key, T instance)`.  
+Every dependency needs to have a key that is unique for the given class, if no key is given, the class's name is used as a key. By using keys, you can have multiple dependencies of the same class:
+```java
+commandManager.registerDependency(File.class, "ConfigFolder", new File(getDataFolder(), "config");
+commandManager.registerDependency(File.class, "WorldsFolder", new File(getDataFolder(), "worlds");
+```
+A more traditional usecase would be providing some simple handler to all your command classes
+```java
+UserHandler userHandler = new UserHandler();
+commandManager.registerDependency(UserHandler.class, userHandler);
+```
+If you try to register a class twice with the same key, including the default key, you will get an exception.
+
 ## Using Dependencies
 
 > WIP!
+
+To use the dependencies you defined above in your command classes, all you need to do is create a field of the class you registered and mark it with `@Dependency`.
+```java
+@Dependency
+private UserHandler userHandler;
+```
+ACF will then take care of making sure the correct value is injected into that field when you register the command class.  
+
+To use dependencies by key, all you need to do is to pass the key as value for that annotation:
+```java
+@Dependency("ConfigFolder")
+private File configFolder;
+@Dependency("WorldsFolder")
+private File worldsFolder;
+```
+If you use no key, the class name will be used as a key. If no class with that key was registered, it will throw an error on injection.
