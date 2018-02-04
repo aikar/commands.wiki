@@ -11,7 +11,7 @@ This means you may be compiling your plugin testing changes, and then ACF publis
 
 You then compile 5 minutes later and pull down the new ACF version, and then your plugin no longer compiles.
 
-If your ok with this risk, then go ahead and use the API.
+If you're ok with this risk, then go ahead and use the API.
 
 ## Enabling Unstable API
 You must first call `CommandManager.enableUnstableAPI("apiName");` before touching any unstable API.
