@@ -18,7 +18,7 @@ A more traditional usecase would be providing some simple handler to all your co
 UserHandler userHandler = new UserHandler();
 commandManager.registerDependency(UserHandler.class, userHandler);
 ```
-If you try to register a class twice with the same key, including the default key, you will get an exception.
+If you try to register a class twice with the same key, including the default key, you will get an exception, but this will be supported in #93 to auto update deps
 
 ## Using Dependencies
 
