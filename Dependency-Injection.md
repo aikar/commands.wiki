@@ -10,8 +10,8 @@ This page aims to give a short introduction into this feature.
 You define dependencies using your command manager. It exposes two methods, `registerDependency(Class<? extends T> clazz, T instance)` and `registerDependency(Class<? extends T> clazz, String key, T instance)`.  
 Every dependency needs to have a key that is unique for the given class, if no key is given, the class's name is used as a key. By using keys, you can have multiple dependencies of the same class:
 ```java
-commandManager.registerDependency(File.class, "ConfigFolder", new File(getDataFolder(), "config");
-commandManager.registerDependency(File.class, "WorldsFolder", new File(getDataFolder(), "worlds");
+commandManager.registerDependency(File.class, "ConfigFolder", new File(getDataFolder(), "config"));
+commandManager.registerDependency(File.class, "WorldsFolder", new File(getDataFolder(), "worlds"));
 ```
 A more traditional usecase would be providing some simple handler to all your command classes
 ```java
