@@ -1,4 +1,5 @@
 ## What would you use this for?
+Replacements are variables for your commands, that replaces values in the annotation at runtime.
 
 Examples of where command replacements will be useful:
  - Permission nodes  
@@ -25,3 +26,5 @@ replacements.addReplacement("x", "y"); // %x -> y
 ```
 
 Do this at plugin startup / manager creation. Preferably before registering commands.
+## Using Replacements
+Simply use %ID in an annotations value, such as the above examples would be `@CommandAlias("%test")` would result in `@CommandAlias("foobar")`
