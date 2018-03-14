@@ -3,6 +3,20 @@ Below you may find one off bits of information that are too small to have their 
 
 For non Bukkit platforms, replace CommandSender/Player with the source command issuer of your platform in use.
 
+## ACF supposively deployed an update to add something new, but I don't see it
+Build tools commonly cache snapshot builds and only periodically check for new versions.
+
+To force a version update check, use the following strategies:
+**Maven**: Add `-U` to your command, eg: `mvn clean install -U`
+**Gradle**: Add `--refresh-dependencies` to your command, eg: `gradle build --refresh-dependencies`
+
+Gradle users can set the following config to adjust cache time:
+```gradle
+configurations.all {
+    resolutionStrategy.cacheChangingModulesFor 30, 'minutes'
+}
+```
+
 ## How do I handle commands with no arguments (The root command)
 Create any command like so:
 ```java
