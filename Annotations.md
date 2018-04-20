@@ -55,3 +55,7 @@ This document will describe the available annotations and where and how they can
   - If you are using `@Default` or `@UnknownHandler` for other purposes, ensure your method with `@HelpCommand` is BELOW those methods to ensure the other methods are used instead.
   - Useful with the [Command Help System](Command-Help) by using `CommandHelp` context, to generate help document on any failed command.
   
+## Private
+  - Hides a command from tab completion or help pages. 
+  - Useful for commands that are triggered indirectly, for example by clicking on a chat component in the chat or in a book.  
+  
