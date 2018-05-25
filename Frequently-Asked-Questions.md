@@ -79,3 +79,10 @@ commandManager.getCommandContexts().registerSenderAwareContext(User.class, c -> 
   }
 });
 ```
+
+## The `@Dependency` annotation does not work in kotlin
+To make it work you have to write the annotation like this
+```kotlin
+@field:Dependency
+private lateinit var foo: Foo
+```
