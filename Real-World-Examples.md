@@ -2,49 +2,9 @@
 For a complete example Bukkit Plugin that demonstrates most ACF Features, see [ACFExample](https://github.com/aikar/commands/tree/master/example/src/main/java/co/aikar/acfexample)
 
 But a rough overview of the style/syntax in a realistic use case (this is EMC code):
-### ResidenceBaseCommand
-```java
-public class ResidenceBaseCommand extends EmpireBaseCommand {
-    public boolean resadmin = false;
 
-    @PreCommand
-    public boolean preCommand(CommandSender sender) {
-        // TODO: Add a resadmin toggle mode instead of this label check
-        resadmin = !(sender instanceof Player) || ("resadmin".equals(getExecCommandLabel()) && sender.hasPermission("residence.admincommand"));
-        return false;
-    }
+Ignore ResidenceBaseCommand/EmpireBaseCommand - it extends BaseCommand with some additional stuff.
 
-    @Override
-    public boolean canExecute(CommandIssuer issuer, RegisteredCommand<?> cmd) {
-        CommandSender sender = issuer.getIssuer();
-        if (!(sender instanceof Player)) {
-            return true;
-        }
-        boolean isResAdminCommand = "resadmin".equals(this.getExecCommandLabel());
-        resadmin = isResAdminCommand && sender.hasPermission("residence.admincommand");
-        if (isResAdminCommand && !resadmin) {
-            Log.info("sender of type " + sender.getClass().getName() + " tried to execute " + cmd.getCommand() + " but was not resadmin");
-            Util.sendMsg(sender, MiscLang.COMMAND_PERM_ERROR);
-            return false;
-        } else if (cmd.requiresPermission("residence.admin") && !isResAdminCommand) {
-            Util.sendMsg(sender, "&cYou must use /resadmin for this command");
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    @Override
-    public void showSyntax(CommandIssuer issuer, RegisteredCommand<?> cmd) {
-        CommandSender sender = issuer.getIssuer();
-        String cmdstr = "&cUsage: /" + cmd.getCommand() + " " + cmd.getSyntaxText();
-        if (resadmin) {
-            cmdstr = Util.replace(cmdstr, "/res", "/resadmin");
-        }
-        Util.sendMsg(sender, cmdstr);
-    }
-}
-```
 ### ResidenceCommand
 ```java
 @CommandAlias("res|residence|resadmin")
