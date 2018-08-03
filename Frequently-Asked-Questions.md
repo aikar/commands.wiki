@@ -27,11 +27,11 @@ public void onDefault(CommandSender/Player player) {
 ```
 
 ## How do I handle commands with arguments that do not match a subcommand
-Just like the above for `@Default`, You may annotate the method `@UnknownHandler` and it will receive all unknown commands.
+Just like the above for `@Default`, You may annotate the method `@CatchUnknown` and it will receive all unknown commands.
 You may even combine `@Default` to make a single method handle unknown, no args, and even `@Subcommand("help")` to have a catch all help response like so:
 ```java
     @Subcommand("help")
-    @UnknownHandler @Default
+    @CatchUnknown @Default
     public void doHelp(CommandSender sender, String[] args) {
         EmpireDocs.showAntiGrief(sender);
     }
@@ -39,7 +39,7 @@ You may even combine `@Default` to make a single method handle unknown, no args,
 You may even leave off the String[] args if you do not need it
 ```java
     @Subcommand("help")
-    @UnknownHandler @Default
+    @CatchUnknown @Default
     public void doHelp(CommandSender sender) {
         EmpireDocs.showAntiGrief(sender);
     }
