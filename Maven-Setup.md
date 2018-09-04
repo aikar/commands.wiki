@@ -1,32 +1,30 @@
 ### Maven
-First you will need to add the repositories (you should already have Spigot) and the dependency to your pom.xml
-You will also need to shade the library into your plugin jar.
+First things first, add the repository and the dependency to your `pom.xml`
+> while obviously having the platform's repositories and dependencies ready.
+>> such as `Bukkit`/`Spigot`, `Paper`, `Sponge`, `BungeeCord`, or `JDA`
 
 ```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<repositories>
+    <repository>
+        <id>aikar</id>
+        <url>https://repo.aikar.co/content/groups/aikar/</url>
+    </repository>
+</repositories>
 
+<dependencies>
+    <dependency>
+        <groupId>co.aikar</groupId>
+        <artifactId>acf-[PLATFORM]</artifactId> <!-- Don't forget to replace this -->
+        <version>[VERSION]</version> <!-- Replace this as well-->
+    </dependency>
+</dependencies>
+```
 
-    <repositories>
-        <repository>
-            <id>aikar</id>
-            <url>https://repo.aikar.co/content/groups/aikar/</url>
-        </repository>
-        <repository>
-            <id>spigot</id>
-            <url>https://hub.spigotmc.org/nexus/content/groups/public/</url>
-        </repository>
-    </repositories>
+Replace `[PLATFORM]` and `[VERSION]` with the platform you're using and the latest version of acf, that can be found [here](https://github.com/aikar/commands#targeted-platforms--current-version).
 
-    <dependencies>
-        <dependency>
-            <groupId>co.aikar</groupId>
-            <artifactId>acf-bukkit</artifactId> <!-- Change to other platform if not using bukkit -->
-            <version>0.5.0-SNAPSHOT</version>
-        </dependency>
-    </dependencies>
+You will also need to shade the library into your plugin `.jar` file.
 
+```xml
     <build>
         <plugins>
             <plugin>
@@ -50,7 +48,7 @@ You will also need to shade the library into your plugin jar.
                     <relocations>
                         <relocation>
                             <pattern>co.aikar.commands</pattern>
-                            <shadedPattern>[YOUR PLUGIN PACKAGE].acf</shadedPattern>
+                            <shadedPattern>[YOUR PLUGIN PACKAGE].acf</shadedPattern> <!-- Replace this -->
                         </relocation>
                     </relocations>
                 </configuration>
@@ -65,18 +63,15 @@ You will also need to shade the library into your plugin jar.
             </plugin>
         </plugins>
     </build>
-</project>
-
 ```
-Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
 
-Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
+Replace `[YOUR PLUGIN PACKAGE]` with a package to your plugin so that **ACF** is relocated to it.
 
-Enabling -parameters on the compiler lets ACF automatically generate Syntax messages for you using the parameter names. If you do not set this, syntax messages will use confusing names.
+Enabling `-parameters` on the compiler lets **ACF** automatically generate Syntax messages for you, using the parameter names. If you don't set this, the syntax messages will use confusing names.
 
 ### Kotlin
 
-For Kotlin projects you will also need to include this to pass -parameters onto the Kotlin compiler:
+For Kotlin projects you will also need to include this to pass `-parameters` onto the Kotlin compiler:
 ```xml
 <configuration>
     <jvmTarget>1.8</jvmTarget>
