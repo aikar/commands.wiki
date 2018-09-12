@@ -116,7 +116,7 @@ Then call `manager.setPlayerLocale(player, preferredLocale)`, and that language 
 ## Using I18N Keys in Annotations
 If the value passed to one of your annotations needs to also be translated, you may use the following syntax:
 
-`@Description("{@@my-plugin.cmd-help.mycommand}`
+`@Description("{@@my-plugin.cmd-help.mycommand}")`
 
 The `{@@<key>}` portion will be replaced with whatever is in your Locales language tables.
 
