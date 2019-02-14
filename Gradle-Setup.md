@@ -3,21 +3,12 @@ First you will need to add the repositories (you should already have Spigot) and
 You will also need to shadow the library into your plugin jar.
 ```gradle
 
-buildscript {
-    repositories {
-        jcenter()
-    }
-
-    dependencies {
-        classpath "com.github.jengelman.gradle.plugins:shadow:2.0.2"
-    }
+plugins {
+    id 'com.github.johnrengelman.shadow' version '4.0.4'
+    id 'java'
 }
 
-apply plugin: "com.github.johnrengelman.shadow"
-apply plugin: 'java'
-
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
+sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
 
 repositories {
     maven { url = "https://repo.aikar.co/content/groups/aikar/" }
