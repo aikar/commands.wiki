@@ -96,6 +96,9 @@ This is currently only supported on the Bukkit/Paper platforms. PR's welcome to 
 
 Call `manager.usePerIssuerLocale(true);` to enable.
 
+# Important
+While using `usePerIssueLocale`, please keep in mind that in order to give you full control of the languages and be allowed to change the languages of users properly via commands, use `manager.usePerIssuerLocale(true, false);`. This will make it so that it won't detect from the client and allow you to override with the `setPlayerLocale()` method.
+
 #### Bukkit/Paper - Drawbacks
 Minecraft does not send the Locale data as part of the join process, so this means PlayerJoinEvent, the place commonly used
  to send on join messages, can not be used if your trying to use ACF's Locale API yourself to send translated messages.
