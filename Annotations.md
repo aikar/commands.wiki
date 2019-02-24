@@ -2,6 +2,9 @@
 
 This document will describe the available annotations and where and how they can be used
 
+## CatchUnknown
+- On a Subcommand to define a fallback method for all uncatched commands. Exmple if you don't have `/foo bar` - then the method annotated with `@CatchUnknown` catches the unknwon command. ACF tries to convert the given arguments to your method signature.
+
 ## CommandAlias
 - On the Class itself to define the base commands for all sub commands defined, Separate with | to define multiple
 - On Subcommands to define aliases for the subcommand as root commands. Example if your command is `/foo bar` - then adding a `@CommandAlias("fb")` makes `/fb` the same as `/foo bar`
@@ -19,7 +22,8 @@ This document will describe the available annotations and where and how they can
   - Any arg of type `Player` will verify its a Player executing it, and give the console an error. If the player can be optional, you may use `@Optional` on it and it will be null.
 
 ## Default
-  - Similar to `@Optional`, but instead of returning null, it fills in a default value, and passes that value to the context resolver.
+  - On an argument: Similar to `@Optional`, but instead of returning null, it fills in a default value, and passes that value to the context resolver.
+  - On a method: Indicates the default command without any arguments. Example: `/foo` will be catched by the `@Default` annotated method.
 
 ## Flags
   - Used to change the behavior of Context Resolvers. With the introduction of `@Conditions`, @Flags should be reserved for manipulating how to resolve the object only, to change the behavior of the look up process. For restrictions after the object has been resolved, use `@Conditions`
