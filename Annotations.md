@@ -3,7 +3,7 @@
 This document will describe the available annotations and where and how they can be used
 
 ## CatchUnknown
-- On a Subcommand to define a fallback method for all uncatched commands. Exmple if you don't have `/foo bar` - then the method annotated with `@CatchUnknown` catches the unknwon command. ACF tries to convert the given arguments to your method signature.
+- On a Subcommand to define a fallback method for all uncatched commands. Exmple if you don't have `/foo bar` declared, then the method annotated with `@CatchUnknown` catches the unknwon command. ACF tries to convert the given arguments to your method signature.
 
 ## CommandAlias
 - On the Class itself to define the base commands for all sub commands defined, Separate with | to define multiple
