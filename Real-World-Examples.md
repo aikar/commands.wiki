@@ -1,4 +1,4 @@
-# Real Example's
+# Real Examples
 For a complete example Bukkit Plugin that demonstrates most ACF Features, see [ACFExample](https://github.com/aikar/commands/tree/master/example/src/main/java/co/aikar/acfexample)
 
 But a rough overview of the style/syntax in a realistic use case (this is EMC code):
