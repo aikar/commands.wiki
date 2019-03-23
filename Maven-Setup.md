@@ -15,7 +15,11 @@ First things first, add the repository and the dependency to your `pom.xml`
     <dependency>
         <groupId>co.aikar</groupId>
         <artifactId>acf-[PLATFORM]</artifactId> <!-- Don't forget to replace this -->
-        <version>[VERSION]</version> <!-- Replace this as well-->
+        <version>[VERSION]</version> <!-- Replace this as well -->
+        <!-- Example Platform/Version
+        <artifactId>acf-paper</artifactId>
+        <version>0.5.0-SNAPSHOT</version>
+		-->
     </dependency>
 </dependencies>
 ```
