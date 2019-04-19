@@ -22,7 +22,7 @@ If you do not, the method will throw an exception.
 
 ### help - Automatic help message generation
 This API will help in printing every potential command for the Root Command that the user issued.
-The design of what it prints, formatting, pagination and may still need to be changed.
+The design of what it prints, formatting, and pagination may still need to be changed.
 
 Enable this API with `manager.enableUnstableAPI("help");`
 
