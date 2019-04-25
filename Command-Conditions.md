@@ -25,7 +25,7 @@ Example:
     }
     public void registerConditions() {
         // Method or Class based - can only be used on methods
-        manager.getCommandConditions().addCondition("daytime", (context -> {
+        manager.getCommandConditions().addCondition("daytime", (context) -> {
             BukkitCommandIssuer issuer = context.getIssuer();
             World world = Bukkit.getWorlds().get(0);
             if (issuer.isPlayer()) {
