@@ -71,5 +71,5 @@ Example:
     @CommandAlias("limitstest")
     public void onLimitsTest(CommandSender sender, @Default("7") @Conditions("limits:min=5,max=10") Integer number) {
 	        sender.sendMessage(number.toString());
-	    }
+    }
 ```
