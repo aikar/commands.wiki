@@ -5,7 +5,7 @@ Initially, we added some flags that allowed you to perform additional validation
 
 However it was not possible for end users to add even more flags without defining the entire context handler and duplicate the code. 
 
-Command Conditions resolves this problem
+Command Conditions resolves this problem.
 
 # Purpose / Why to use them
 Command Conditions allow you to register independent validation/restrictions to be placed on the resolved value of a parameter, the command method itself, or an entire command class.
@@ -24,7 +24,7 @@ Example:
             }
     }
     public void registerConditions() {
-        // Method or Class based - can only be used on methods
+        // Method or Class based - Can only be used on methods
         manager.getCommandConditions().addCondition("daytime", (context) -> {
             BukkitCommandIssuer issuer = context.getIssuer();
             World world = Bukkit.getWorlds().get(0);
@@ -33,19 +33,23 @@ Example:
             }
             validateTime(world);
         }));
+
         // Parameter Based - Only applicable on Parameters of type SomeObject
-        manager.getCommandConditions().addCondition(SomeObject.class, "limits", (c, exec, value) -> {
+        // Integer.class can be any object, but it has to be the type of object the parameter
+        // that you'll be using it on is.
+        manager.getCommandConditions().addCondition(Integer.class, "limits", (c, exec, value) -> {
             if (value == null) {
                 return;
             }
-            if (c.hasConfig("min") && c.getConfigValue("min", 0) > value.getValue()) {
+            if (c.hasConfig("min") && c.getConfigValue("min", 0) > value) {
                 throw new ConditionFailedException("Min value must be " + c.getConfigValue("min", 0));
             }
-            if (c.hasConfig("max") && c.getConfigValue("max", 3) < value.getValue()) {
+            if (c.hasConfig("max") && c.getConfigValue("max", 3) < value) {
                 throw new ConditionFailedException("Max value must be " + c.getConfigValue("max", 3));
             }
         });
-        // Register the equiv daytime condition for Player parameters
+
+        // Register the equivalent daytime condition for Player parameters
         manager.getCommandConditions().addCondition(Player.class, "daytime", (context, executionContext, player) -> {
             validateTime(player.getWorld());
         }));
@@ -63,4 +67,9 @@ Example:
     public void onDarken(Player player, @Flags("other") @Conditions("daytime") Player target) { 
         makeDark(player); 
     }
+
+    @CommandAlias("limitstest")
+    public void onLimitsTest(CommandSender sender, @Default("7") @Conditions("limits:min=5,max=10") Integer number) {
+	        sender.sendMessage(number.toString());
+	    }
 ```
