@@ -30,7 +30,7 @@ If you create a YAML file such as `lang_en.yaml`, in the following format:
 
 ```yaml
 acf-minecraft:
-  multiple_players_match: "<language here">
+  multiple_players_match: "<language here>"
   # ... more
 acf-core:
   permission_denied: "Perm denied message here"
