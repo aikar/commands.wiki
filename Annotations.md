@@ -1,24 +1,24 @@
 # Annotations
 
-This document will describe the available annotations and where and how they can be used
+This document will describe the available annotations and where and how they can be used.
 
 ## CatchUnknown
-- On a Subcommand to define a fallback method for all uncatched commands. Exmple if you don't have `/foo bar` declared, then the method annotated with `@CatchUnknown` catches the unknown command. ACF tries to convert the given arguments to your method signature.
+  - On a Subcommand to define a fallback method for all uncatched commands. Example if you don't have `/foo bar` declared, then the method annotated with `@CatchUnknown` catches the unknown command. ACF tries to convert the given arguments to your method signature.
 
 ## CommandAlias
-- On the Class itself to define the base commands for all sub commands defined, Separate with | to define multiple
-- On Subcommands to define aliases for the subcommand as root commands. Example if your command is `/foo bar` - then adding a `@CommandAlias("fb")` makes `/fb` the same as `/foo bar`
+  - On the Class itself to define the base commands for all sub commands defined, separate with | to define multiple
+  - On Subcommands to define aliases for the subcommand as root commands. Example if your command is `/foo bar` then adding a `@CommandAlias("fb")` makes `/fb` the same as `/foo bar`.
 
 ## CommandCompletion
   - Defined on Subcommands. Defines the possible command completions for each argument.  
-    If you have 3 arguments to your command, and you supply `Foo|foo1 bar|bar2 baz|baz3`  
-    Then when you press tab on the first arg, you will receive Foo and foo1 as completion options, on arg 2 you will receive bar and bar2, etc...
+  - If you have 3 arguments to your command, and you supply `Foo|foo1 bar|bar2 baz|baz3` then when you press tab on the first arg, you will receive Foo and foo1 as completion options, on arg 2 you will receive bar and bar2, etc...
 
 ## CommandPermission
-  - Require a Permission node to execute this command `@CommandPermission("foo.bar")`
+  - On the Class itself to require a permission node to execute all Subcommands in the class `@CommandPermission("boo.far").
+  - On Subcommands to require a permission node to execute the command `@CommandPermission("foo.bar")`.
 
 ## Optional
-  - Can only be used (currently) at end of the command for non Player arguments. Makes it so that if nothing is entered to resolve this context, it will simply return null
+  - Can only be used (currently) at end of the command for non Player arguments. Makes it so that if nothing is entered to resolve this context, it will simply return null.
   - Any arg of type `Player` will verify its a Player executing it, and give the console an error. If the player can be optional, you may use `@Optional` on it and it will be null.
 
 ## Default
