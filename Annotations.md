@@ -14,7 +14,7 @@ This document will describe the available annotations and where and how they can
   - If you have 3 arguments to your command, and you supply `Foo|foo1 bar|bar2 baz|baz3` then when you press tab on the first arg, you will receive Foo and foo1 as completion options, on arg 2 you will receive bar and bar2, etc...
 
 ## CommandPermission
-  - On the Class itself to require a permission node to execute all Subcommands in the class `@CommandPermission("boo.far").
+  - On the Class itself to require a permission node to execute all Subcommands in the class `@CommandPermission("boo.far")`.
   - On Subcommands to require a permission node to execute the command `@CommandPermission("foo.bar")`.
 
 ## Optional
