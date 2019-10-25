@@ -1,6 +1,6 @@
 
 ## Registering Command Context Handlers
-[Command Context](Command-Contexts) Handlers are able to resolve input to custom Java objects.
+Command Context Handlers are able to resolve input to custom Java objects.
 
 To register your own custom ones, one would do
 ```java
