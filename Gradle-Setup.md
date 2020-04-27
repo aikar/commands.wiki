@@ -4,7 +4,7 @@ You will also need to shadow the library into your plugin jar.
 ```gradle
 
 plugins {
-    id 'com.github.johnrengelman.shadow' version '4.0.4'
+    id 'com.github.johnrengelman.shadow' version '5.2.0'
     id 'java'
 }
 
@@ -22,7 +22,7 @@ compileJava {
 }
 
 dependencies {
-    compileOnly "org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT"
+    compileOnly "org.spigotmc:spigot-api:1.15.2-R0.1-SNAPSHOT"
     compile "co.aikar:acf-[PLATFORM]:[ACF VERSION]" // Replace PLATFORM with bukkit, paper, sponge, etc 
     // Example line:
     //compile "co.aikar:acf-paper:0.5.0-SNAPSHOT"
@@ -30,6 +30,7 @@ dependencies {
 
 shadowJar {
    relocate 'co.aikar.commands', '[YOUR PLUGIN PACKAGE].acf'
+   relocate 'co.aikar.locales', '[YOUR PLUGIN PACKAGE].locales'
 }
 
 build.dependsOn shadowJar
