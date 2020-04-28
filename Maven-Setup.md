@@ -3,6 +3,8 @@ First things first, add the repository and the dependency to your `pom.xml`
 > while obviously having the platform's repositories and dependencies ready.
 >> such as `Bukkit`/`Spigot`, `Paper`, `Sponge`, `BungeeCord`, or `JDA`
 
+** WARNING: Do not skip the section below this!! **
+
 ```xml
 <repositories>
     <repository>
