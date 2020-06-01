@@ -36,12 +36,12 @@ First you need to create a class that extends `BaseCommand`, then register that 
 manager.registerCommand(new MyCommand());
 ```
 
-If you need your plugin instance, pass it to your commands constructor like so.
-Take note that there is another possibility to use objects in your command class with [dependency injections](https://github.com/aikar/commands/wiki/Dependency-Injection).
+If you need your plugin instance, pass it to your commands constructor using dependency injection:
 
 ```java
 manager.registerCommand(new MyCommand(myPlugin));
 ```
+However if your needs are simple, ACF provides a minimal [dependency injections](https://github.com/aikar/commands/wiki/Dependency-Injection) system to be able to access your plugin object through dependency annotations too.
 
 See [Wiki Home](./) for links to the other guides, but here is some important ones:
 
