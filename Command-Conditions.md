@@ -18,6 +18,7 @@ Or say you wanted to put a restriction that commands must be ran during day time
 # Multiple conditions in one annotation
 
 To use multiple conditions simply split them with "|"
+
 e.g. `@Conditions("daytime|creative")`
 
 # Registering your own conditions
