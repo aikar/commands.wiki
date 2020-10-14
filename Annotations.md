@@ -62,4 +62,7 @@ This document will describe the available annotations and where and how they can
 ## Private
   - Hides a command from tab completion or help pages. 
   - Useful for commands that are triggered indirectly, for example by clicking on a chat component in the chat or in a book.  
-  
+
+## Name
+  - Changes the display name of a parameter (on help or usage messages).
+  - The display name is fetched from the key ```acf-core.parameter.<name>```. For example, ```@Name("player")``` will get the string from "acf-core.parameter.player".
