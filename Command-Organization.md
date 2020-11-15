@@ -3,7 +3,7 @@ In the old Bukkit ways, many people used Command Executors to separate their bas
 
 This has lead to a lot of unnecessary breaking up of Subcommands into separate class files.
 
-ACF recommends that you keep your related commands in the same class. Each subcommand is its own method, your IDE will provide ample structure menus for jumping around.
+ACF recommends that you keep your related commands in the same class. Each subcommand is its own method, your IDE will provide simple structure menus for jumping around.
 
 ## When to break into more than 1 class
 Note, that says class, not file. If you have a bunch of commands that are all prefixed the same (2nd tier of subcommand), like so
