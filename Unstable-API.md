@@ -26,6 +26,10 @@ The design of what it prints, formatting, and pagination may still need to be ch
 
 Enable this API with `manager.enableUnstableAPI("help");`
 
+### brigadier - Access to Minecraft 1.13+ Brigadier command system
+
+Enable this API with `manager.enableUnstableAPI("brigadier");`
+
 API's Added (this list may not be up to date)
 ```
 BaseCommand#getCommandHelp
