@@ -34,9 +34,9 @@ You will also need to shade the library into your plugin `.jar` file.
     <build>
         <plugins>
             <plugin>
-                <version>3.8.1</version>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
                 <configuration>
                     <source>1.8</source>
                     <target>1.8</target>
@@ -54,11 +54,11 @@ You will also need to shade the library into your plugin `.jar` file.
                     <relocations>
                         <relocation>
                             <pattern>co.aikar.commands</pattern>
-                            <shadedPattern>[YOUR PLUGIN PACKAGE].acf</shadedPattern> <!-- Replace this -->
+                            <shadedPattern>[YOUR_PLUGIN_PACKAGE].acf</shadedPattern> <!-- Replace this -->
                         </relocation>
                         <relocation>
                             <pattern>co.aikar.locales</pattern>
-                            <shadedPattern>[YOUR PLUGIN PACKAGE].locales</shadedPattern> <!-- Replace this -->
+                            <shadedPattern>[YOUR_PLUGIN_PACKAGE].locales</shadedPattern> <!-- Replace this -->
                         </relocation>
                     </relocations>
                 </configuration>
@@ -75,7 +75,7 @@ You will also need to shade the library into your plugin `.jar` file.
     </build>
 ```
 
-Replace `[YOUR PLUGIN PACKAGE]` with a package to your plugin so that **ACF** is relocated to it.
+Replace `[YOUR_PLUGIN_PACKAGE]` with a package to your plugin so that **ACF** is relocated to it.
 
 Enabling `-parameters` on the compiler lets **ACF** automatically generate Syntax messages for you, using the parameter names. If you don't set this, the syntax messages will use confusing names.
 
