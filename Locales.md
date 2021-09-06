@@ -40,6 +40,7 @@ Then you may load it with
 ```java
 manager.getLocales().loadYamlLanguageFile("lang_en.yml", Locale.ENGLISH);
 ```
+NOTE: This will only get the master keys and their first subkeys. Because the bungee Configuration class cannot get the following subkeys yet.
 
 Repeat this for other languages.
 
