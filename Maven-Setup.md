@@ -20,7 +20,7 @@ First things first, add the repository and the dependency to your `pom.xml`
         <version>[VERSION]</version> <!-- Replace this as well -->
         <!-- Example Platform/Version
         <artifactId>acf-paper</artifactId>
-        <version>0.5.0-SNAPSHOT</version>
+        <version>0.5.1-SNAPSHOT</version>
 		-->
     </dependency>
 </dependencies>
