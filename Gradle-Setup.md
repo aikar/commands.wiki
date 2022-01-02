@@ -25,7 +25,7 @@ dependencies {
     compileOnly "org.spigotmc:spigot-api:1.15.2-R0.1-SNAPSHOT"
     compile "co.aikar:acf-[PLATFORM]:[ACF VERSION]" // Replace PLATFORM with bukkit, paper, sponge, etc 
     // Example line:
-    //compile "co.aikar:acf-paper:0.5.0-SNAPSHOT"
+    //compile "co.aikar:acf-paper:0.5.1-SNAPSHOT"
 }
 
 shadowJar {
