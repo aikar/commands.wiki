@@ -7,7 +7,7 @@ This may be sub commands, or input into your defined command such as online play
 When using your own custom context objects, you can define a matching completion handler to provide completion values.
 
 ## Completion Configs
-Special [Completion Handlers](Completion-Handlers) are prefixed `@` like `@foo`, you may tack on additional config data by then using : followed by a comma separated list of key/value configs, like so:
+Special [Completion Handlers](Completion-Handlers) are prefixed `@` like `@foo`, you may tack on additional config data by then using `:` followed by a comma separated list of key/value configs, like so:
 
 `@foo:foo=bar,baz=qux`
 
