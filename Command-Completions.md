@@ -7,11 +7,11 @@ This may be sub commands, or input into your defined command such as online play
 When using your own custom context objects, you can define a matching completion handler to provide completion values.
 
 ## Completion Configs
-Special [Completion Handlers](Completion-Handlers) are prefixed @ like @foo, you may tack on additional config data by then using : followed by a comma separated list of key/value configs, like so:
+Special [Completion Handlers](Completion-Handlers) are prefixed `@` like `@foo`, you may tack on additional config data by then using : followed by a comma separated list of key/value configs, like so:
 
 `@foo:foo=bar,baz=qux`
 
-The context handler can then do c.getConfig("foo") to get bar, and c.getConfig("baz") to get qux.
+The context handler can then do `c.getConfig("foo")` to get bar, and `c.getConfig("baz")` to get qux.
 
 ## Registering Command Completion Handlers
 To register your own custom ones, one would do
