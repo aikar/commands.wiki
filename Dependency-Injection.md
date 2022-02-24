@@ -31,17 +31,18 @@ private ScoreboardManager scoreboardManager;
 @Dependency
 private ItemFactory itemFactory;
 ```
-
-> WIP!  
-
+# Introduction
 [#86](https://github.com/aikar/commands/pull/86) added the ability to use a simple dependency injection mechanism. This allows developers who don't need a big framework like guice to use "dependencies" (singleton objects like your plugin instance or some UserHandler) in your command classes.  
+
 This page aims to give a short introduction into this feature. 
 
 ## Defining Dependencies
+You define dependencies using your command manager. 
 
-> WIP!
+It exposes two methods:
+- `registerDependency(Class<? extends T> clazz, T instance)` 
+- `registerDependency(Class<? extends T> clazz, String key, T instance)`
 
-You define dependencies using your command manager. It exposes two methods, `registerDependency(Class<? extends T> clazz, T instance)` and `registerDependency(Class<? extends T> clazz, String key, T instance)`.  
 Every dependency needs to have a key that is unique for the given class, if no key is given, the class's name is used as a key. By using keys, you can have multiple dependencies of the same class:
 ```java
 commandManager.registerDependency(File.class, "ConfigFolder", new File(getDataFolder(), "config"));
@@ -52,7 +53,7 @@ A more traditional usecase would be providing some simple handler to all your co
 UserHandler userHandler = new UserHandler();
 commandManager.registerDependency(UserHandler.class, userHandler);
 ```
-If you try to register a class twice with the same key, including the default key, you will get an exception, but this will be supported in #93 to auto update deps
+If you try to register a class twice with the same key, including the default key, you will get an exception, but this will be supported in [#93](https://github.com/aikar/commands/issues/93) to auto update dependencies
 
 ## Using Dependencies
 
