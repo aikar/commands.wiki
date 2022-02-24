@@ -1,3 +1,37 @@
+## Default Dependencies
+The following are automatically injected for your convenience.
+### BungeeCord
+```java
+@Dependency
+private Plugin genericPlugin;
+
+@Dependency
+private MyPlugin myPlugin; // allows access to your plugin class
+```
+### Bukkit / Spigot / Paper etc
+```java
+@Dependency
+private JavaPlugin genericPlugin; // generic java plugin
+
+@Dependency
+private Plugin myPlugin; // your specific plugin & associated methods
+
+@Dependency
+private PluginManager pluginManager;
+
+@Dependency
+private Server server;
+
+@Dependency
+private BukkitScheduler bukkitScheduler;
+
+@Dependency
+private ScoreboardManager scoreboardManager;
+
+@Dependency
+private ItemFactory itemFactory;
+```
+
 > WIP!  
 
 [#86](https://github.com/aikar/commands/pull/86) added the ability to use a simple dependency injection mechanism. This allows developers who don't need a big framework like guice to use "dependencies" (singleton objects like your plugin instance or some UserHandler) in your command classes.  
