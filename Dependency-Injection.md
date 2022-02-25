@@ -7,6 +7,9 @@ private Plugin genericPlugin;
 
 @Dependency
 private MyPlugin myPlugin; // allows access to your plugin class
+
+@Dependency
+private PluginDescription pluginDescription;
 ```
 ### Bukkit / Spigot / Paper etc
 ```java
@@ -30,6 +33,9 @@ private ScoreboardManager scoreboardManager;
 
 @Dependency
 private ItemFactory itemFactory;
+
+@Dependency
+private PluginDescriptionFile description;
 ```
 # Introduction
 [#86](https://github.com/aikar/commands/pull/86) added the ability to use a simple dependency injection mechanism. This allows developers who don't need a big framework like guice to use "dependencies" (singleton objects like your plugin instance or some UserHandler) in your command classes.  
