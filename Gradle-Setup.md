@@ -23,9 +23,9 @@ compileJava {
 
 dependencies {
     compileOnly "org.spigotmc:spigot-api:1.15.2-R0.1-SNAPSHOT"
-    compile "co.aikar:acf-[PLATFORM]:[ACF VERSION]" // Replace PLATFORM with bukkit, paper, sponge, etc 
+    implementation "co.aikar:acf-[PLATFORM]:[ACF VERSION]" // Replace PLATFORM with bukkit, paper, sponge, etc 
     // Example line:
-    //compile "co.aikar:acf-paper:0.5.1-SNAPSHOT"
+    // implementation "co.aikar:acf-paper:0.5.1-SNAPSHOT"
 }
 
 shadowJar {
@@ -39,7 +39,7 @@ Replace [ACF VERSION] with the latest version found on the [ACF Repo](../)
 
 Replace [YOUR PLUGIN PACKAGE] with a package to your plugin so that ACF is relocated to it.
 
-Replace the spigot-api version with your version. Make sure to use compileOnly for runtime dependencies. Don't use compile, this will shade the dependency without relocation in your jar.
+Replace the spigot-api version with your version. Make sure to use `compileOnly` for runtime dependencies. Don't use `implementation`, this will shade the dependency without relocation in your jar.
 
 Enabling -parameters on the compiler lets ACF automatically generate Syntax messages for you using the parameter names. If you do not set this, syntax messages will use confusing names.
 
