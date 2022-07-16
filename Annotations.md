@@ -10,12 +10,13 @@ This document will describe the available annotations and where and how they can
   - On Subcommands to define aliases for the subcommand as root commands. Example if your command is `/foo bar` then adding a `@CommandAlias("fb")` makes `/fb` the same as `/foo bar`.
 
 ## CommandCompletion
-  - Defined on Subcommands. Defines the possible command completions for each argument.  
+  - Defined on Subcommands. Defines the possible command completions for each argument.
   - If you have 3 arguments to your command, and you supply `Foo|foo1 bar|bar2 baz|baz3` then when you press tab on the first arg, you will receive Foo and foo1 as completion options, on arg 2 you will receive bar and bar2, etc...
 
 ## CommandPermission
   - On the Class itself to require a permission node to execute all Subcommands in the class `@CommandPermission("boo.far")`.
   - On Subcommands to require a permission node to execute the command `@CommandPermission("foo.bar")`.
+  - It also can restrict the displayed `@CommandCompletion` list.
 
 ## Optional
   - Can only be used (currently) at end of the command for non Player arguments. Makes it so that if nothing is entered to resolve this context, it will simply return null.
