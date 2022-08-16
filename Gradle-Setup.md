@@ -4,7 +4,7 @@ You will also need to shadow the library into your plugin jar.
 ```gradle
 
 plugins {
-    id 'com.github.johnrengelman.shadow' version '5.2.0'
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
     id 'java'
 }
 
