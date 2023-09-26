@@ -30,6 +30,10 @@ Sponge:
 SpongeCommandManager manager = new SpongeCommandManager(yourSpongePlugin);
 ```
 
+Velocity:
+```java
+VeloictyCommandManager manager = new VelociyCommandManager(yourProxy, yourVelocityPlugin);
+```
 ## Registering a command
 First you need to create a class that extends `BaseCommand`, then register that command with the manager
 ```java
