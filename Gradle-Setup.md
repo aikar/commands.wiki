@@ -18,7 +18,7 @@ repositories {
 compileJava {
     options.compilerArgs += ["-parameters"]
     options.fork = true
-    options.forkOptions.executable = 'javac'
+    options.forkOptions.executable = System.getProperty("java.home") + "/bin/javac"
 }
 
 dependencies {
