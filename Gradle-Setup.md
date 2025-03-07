@@ -4,11 +4,11 @@ You will also need to shadow the library into your plugin jar.
 ```gradle
 
 plugins {
-    id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id 'com.gradleup.shadow' version '8.3.0'
     id 'java'
 }
 
-sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
+sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21
 
 repositories {
     maven { url = "https://repo.aikar.co/content/groups/aikar/" }
