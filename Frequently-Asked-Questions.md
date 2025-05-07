@@ -12,7 +12,7 @@ To force a version update check, use the following strategies:
 
 Gradle users can set the following config to adjust cache time:
 ```gradle
-configurations.all {
+configurations.all1 {
     resolutionStrategy.cacheChangingModulesFor 30, 'minutes'
 }
 ```
