@@ -12,7 +12,7 @@ Please check the following:
      - [Command Replacements](Command-Replacements) - How to do dynamic string replacements in Annotation values (dynamic command names, etc)
      - [Command Conditions](Command-Conditions) - Add Common Validation Conditions to your commands so you can add restrictions by a simple annotation
      - [Command Help](Command-Help) - (UNSTABLE API) - Automatic help documentation in order to guide users to the potentially desired command, with search.
-     - [Locales / I18N API](Locales) - How to change the default messaging in ACF and use other languages)
+     - [Locales / I18N API](Locales) - How to change the default messaging in ACF and use other languages) 
      - [Dependency Injection](Dependency-Injection) - How to use ACFs dependency injection functionality
      - [Adding new Platforms](Integrating-ACF) (ACF-core is not stable enough for new platforms to be added, so please wait)
 
